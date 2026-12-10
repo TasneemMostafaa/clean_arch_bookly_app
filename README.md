@@ -1,4 +1,4 @@
-# bookly
+# BooklyApp
 
 A new Flutter project.
 
