@@ -1,9 +1,10 @@
 class BookEntity {
-  final String image;
+  final String bookID;
+  final String? image;
   final String title;
-  final String authorName;
-  final num price;
-  final num rating;
+  final String? authorName;
+  final num? price;
+  final num? rating;
 
-  new(this.image, this.title, this.authorName, this.price, this.rating);
+  new({required this.bookID,required this.image,required this.title,required this.authorName,required this.price,required this.rating});
 }
