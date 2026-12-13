@@ -1,7 +1,10 @@
 import 'package:bookly/Features/Home/data/book_model/book_model.dart';
 import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
+import 'package:bookly/constants.dart';
 import 'package:bookly/core/utils/api_keys.dart';
 import 'package:bookly/core/utils/api_service.dart';
+import 'package:bookly/core/utils/functions/save_books.dart';
+import 'package:hive_ce/hive.dart';
 
 abstract class HomeRemoteDataSource {
   Future<List<BookEntity>> fetchFeaturedBooks();
@@ -15,9 +18,12 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
   Future<List<BookEntity>> fetchFeaturedBooks() async{
     var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=classics');
     List<BookEntity> books = getBooksList(data);
+    saveBooks(books, kFeaturedBox);
     return books;
     
   }
+
+  
 
 
   @override
