@@ -30,6 +30,7 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
   Future<List<BookEntity>> fetchNewestBooks()async{
     var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=novel&Sorting=newest');
     List<BookEntity> books = getBooksList(data);
+    saveBooks(books, kNewestBox);
     return books;
     
   }

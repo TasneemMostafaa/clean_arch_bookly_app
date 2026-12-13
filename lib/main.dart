@@ -8,10 +8,12 @@ import 'package:hive_ce/hive.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 
 void main() async{
-  runApp(const BooklyApp());
-  await Hive.initFlutter();
+   await Hive.initFlutter();
   Hive.registerAdapter(BookEntityAdapter());
-  await Hive.openBox(kFeaturedBox);
+  await Hive.openBox<BookEntity>(kFeaturedBox);
+  await Hive.openBox<BookEntity>(kNewestBox);
+  runApp(const BooklyApp());
+ 
 }
 
 class BooklyApp extends StatelessWidget {

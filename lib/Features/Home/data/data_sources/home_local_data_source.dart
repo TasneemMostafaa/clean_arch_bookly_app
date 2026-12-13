@@ -16,8 +16,6 @@ class HomeLocalDataSourceImp extends HomeLocalDataSource{
 
   @override
   List<BookEntity> fetchNewestBooks() {
-    // TODO: implement fetchNewestBooks
-    throw UnimplementedError();
+  
   }
-
 }
