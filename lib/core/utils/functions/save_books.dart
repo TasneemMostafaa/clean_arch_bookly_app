@@ -3,6 +3,6 @@ import 'package:bookly/constants.dart';
 import 'package:hive_ce/hive.dart';
 
 void saveBooks(List<BookEntity> books, String boxName) {
-    var box = Hive.box(boxName);
+    var box = Hive.box<BookEntity>(boxName);
     box.addAll(books);
   }

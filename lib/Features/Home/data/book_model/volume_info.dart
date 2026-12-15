@@ -52,7 +52,7 @@ class VolumeInfo {
 
   factory VolumeInfo.fromJson(Map<String, dynamic> json) => VolumeInfo(
     title: json['title'] as String?,
-    authors: json['authors'] as List<String>?,
+    authors: (json['authors'] as List<dynamic>?)?.map((authors)=> authors.toString()).toList(),
     publisher: json['publisher'] as String?,
     publishedDate: json['publishedDate'] as String?,
     description: json['description'] as String?,
@@ -64,7 +64,7 @@ class VolumeInfo {
         : ReadingModes.fromJson(json['readingModes'] as Map<String, dynamic>),
     pageCount: json['pageCount'] as int?,
     printType: json['printType'] as String?,
-    categories: json['categories'] as List<String>?,
+    categories: (json['categories'] as List<dynamic>?)?.map((categories)=> categories.toString()).toList(),
     averageRating: json['averageRating'] as num?,
     ratingsCount: json['ratingsCount'] as num?,
     maturityRating: json['maturityRating'] as String?,
