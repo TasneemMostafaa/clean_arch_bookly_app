@@ -2,6 +2,8 @@ import 'package:bookly/Features/Home/presentation/manager/featured_books_cubit/f
 import 'package:bookly/Features/Home/presentation/manager/newest_books_cubit/newest_books_cubit.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view.dart';
 import 'package:bookly/core/errors/failure.dart';
+import 'package:bookly/core/widgets/custom_error_widget.dart';
+import 'package:bookly/core/widgets/custom_loading_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,10 +18,10 @@ class FeaturedBooksListViewBlocBuilder extends StatelessWidget {
         return FeaturedBooksListView();
       }
       else if(state is FeaturedBooksFailure){
-        return Text(state.errorMessage);
+        return CustomErrorWidget(errorMessage: state.errorMessage);
       }
       else{
-        return CircularProgressIndicator();
+        return CustomLoadingIndicator();
       }
     },);
   }
