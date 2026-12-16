@@ -1,8 +1,10 @@
+import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_list_view_item.dart';
 import 'package:flutter/material.dart';
 
 class FeaturedBooksListView extends StatelessWidget {
-  const new({super.key});
+  const new({super.key, required this.books});
+  final List<BookEntity> books;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,7 @@ class FeaturedBooksListView extends StatelessWidget {
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
-            child: FeaturedListViewItem(),
+            child: FeaturedListViewItem(image: books[index].image??'',),
           );
         },
       ),

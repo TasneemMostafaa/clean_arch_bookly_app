@@ -14,7 +14,7 @@ class BookDetailsSection extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: width * .22),
-          child: const FeaturedListViewItem(),
+          child: const FeaturedListViewItem(image: '',),
         ),
         const SizedBox(height: 25),
         const Text('The Jungle Book', style: Styles.titleStyle20),
