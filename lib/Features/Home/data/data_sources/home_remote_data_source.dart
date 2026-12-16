@@ -16,7 +16,7 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
   new(this.apiService);
   @override
   Future<List<BookEntity>> fetchFeaturedBooks() async{
-    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=classics');
+    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=flutter');
     List<BookEntity> books = getBooksList(data);
     saveBooks(books, kFeaturedBox);
     return books;
@@ -28,7 +28,7 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
 
   @override
   Future<List<BookEntity>> fetchNewestBooks()async{
-    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=novel&Sorting=newest');
+    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=software&Sorting=newest');
     List<BookEntity> books = getBooksList(data);
     saveBooks(books, kNewestBox);
     return books;

@@ -20,6 +20,9 @@ void main() async{
   Hive.registerAdapter(BookEntityAdapter());
   await Hive.openBox<BookEntity>(kFeaturedBox);
   await Hive.openBox<BookEntity>(kNewestBox);
+  //To clear hive's box from the cached data
+  //await Hive.box<BookEntity>(kFeaturedBox).clear();
+  //await Hive.box<BookEntity>(kNewestBox).clear();
   setupServiceLocator();
   Bloc.observer = SimpleBlocObserver();
   runApp(const BooklyApp());
@@ -35,12 +38,13 @@ class BooklyApp extends StatelessWidget {
       providers:[
         BlocProvider(
           create: (context){
-            return FeaturedBooksCubit(FetchFeaturedBooksUseCase(getIt.get<HomeRepoImp>()));
+            return FeaturedBooksCubit(FetchFeaturedBooksUseCase(getIt.get<HomeRepoImp>())
+            )..fetchFeaturedBooks();
           },
         ),
         BlocProvider(
           create: (context){
-            return NewestBooksCubit(FetchNewestBooksUseCase(getIt.get<HomeRepoImp>()));
+            return NewestBooksCubit(FetchNewestBooksUseCase(getIt.get<HomeRepoImp>()))..fetchNewestBooks();
           },
         )
       ],
