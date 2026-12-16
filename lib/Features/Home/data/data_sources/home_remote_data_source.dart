@@ -7,7 +7,7 @@ import 'package:bookly/core/utils/functions/save_books.dart';
 import 'package:hive_ce/hive.dart';
 
 abstract class HomeRemoteDataSource {
-  Future<List<BookEntity>> fetchFeaturedBooks();
+  Future<List<BookEntity>> fetchFeaturedBooks({int pageNumber = 0});
   Future<List<BookEntity>> fetchNewestBooks();
 }
 class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
@@ -15,8 +15,8 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
 
   new(this.apiService);
   @override
-  Future<List<BookEntity>> fetchFeaturedBooks() async{
-    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=flutter');
+  Future<List<BookEntity>> fetchFeaturedBooks({int pageNumber = 0}) async{
+    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&startIndex=${pageNumber* 10}}&q=programming');
     List<BookEntity> books = getBooksList(data);
     saveBooks(books, kFeaturedBox);
     return books;
