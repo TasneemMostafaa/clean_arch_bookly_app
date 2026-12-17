@@ -2,6 +2,7 @@ import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/manager/featured_books_cubit/featured_books_cubit.dart';
 import 'package:bookly/Features/Home/presentation/manager/newest_books_cubit/newest_books_cubit.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view_loading_indicator.dart';
 import 'package:bookly/core/errors/failure.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:bookly/core/widgets/custom_error_widget.dart';
@@ -44,7 +45,7 @@ class _FeaturedBooksListViewBlocConsumerState
         } else if (state is FeaturedBooksFailure) {
           return CustomErrorWidget(errorMessage: state.errorMessage);
         } else {
-          return CustomLoadingIndicator();
+          return FeaturedBooksListViewLoadingIndicator() ;
         }
       },
     );
