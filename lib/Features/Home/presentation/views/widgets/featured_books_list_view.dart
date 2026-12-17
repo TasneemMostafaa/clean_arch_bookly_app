@@ -17,6 +17,7 @@ class FeaturedBooksListView extends StatefulWidget {
 
 class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
   late ScrollController _scrollController;
+  var nextPage = 1;
 
   @override
   void initState() {
@@ -31,7 +32,7 @@ class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
     var maxScrollLength =  _scrollController.position.maxScrollExtent;
 
     if ( currentPosition>= maxScrollLength * 0.7) {
-      BlocProvider.of<FeaturedBooksCubit>(context).fetchFeaturedBooks();
+      BlocProvider.of<FeaturedBooksCubit>(context).fetchFeaturedBooks(pageNumber: nextPage++);
     }
   }
 
