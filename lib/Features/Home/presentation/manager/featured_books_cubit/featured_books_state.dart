@@ -16,6 +16,13 @@ final class FeaturedBooksFailure extends FeaturedBooksState {
 
 }
 
+final class FeaturedBooksPaginationFailure extends FeaturedBooksState {
+  final String errorMessage;
+
+  new(this.errorMessage);
+
+}
+
 final class FeaturedBooksSuccess extends FeaturedBooksState {
   final List<BookEntity> books;
 
