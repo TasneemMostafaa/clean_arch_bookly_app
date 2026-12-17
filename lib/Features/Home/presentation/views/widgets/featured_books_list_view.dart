@@ -30,11 +30,12 @@ class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
     var currentPosition = _scrollController.position.pixels;
     var maxScrollLength = _scrollController.position.maxScrollExtent;
 
-    if (currentPosition >= maxScrollLength * 0.7) {
+    if (currentPosition >= maxScrollLength * 0.99) {
       if (!isLoading) {
         isLoading = true;
         await BlocProvider.of<FeaturedBooksCubit>(context)
-            .fetchFeaturedBooks(pageNumber: nextPage++);
+            .fetchFeaturedBooks(pageNumber: nextPage);
+        nextPage++;
         isLoading = false;
       }
     }
