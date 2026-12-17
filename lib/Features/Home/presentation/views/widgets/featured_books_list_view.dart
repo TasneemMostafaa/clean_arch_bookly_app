@@ -1,4 +1,3 @@
-
 import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/manager/featured_books_cubit/featured_books_cubit.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_list_view_item.dart';
@@ -11,13 +10,13 @@ class FeaturedBooksListView extends StatefulWidget {
   final List<BookEntity> books;
 
   @override
-  State<FeaturedBooksListView> createState() =>
-      _FeaturedBooksListViewState();
+  State<FeaturedBooksListView> createState() => _FeaturedBooksListViewState();
 }
 
 class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
   late ScrollController _scrollController;
   var nextPage = 1;
+  var isLoading = false;
 
   @override
   void initState() {
@@ -27,12 +26,17 @@ class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
     _scrollController.addListener(_onScroll);
   }
 
-  void _onScroll() {
+  void _onScroll() async {
     var currentPosition = _scrollController.position.pixels;
-    var maxScrollLength =  _scrollController.position.maxScrollExtent;
+    var maxScrollLength = _scrollController.position.maxScrollExtent;
 
-    if ( currentPosition>= maxScrollLength * 0.7) {
-      BlocProvider.of<FeaturedBooksCubit>(context).fetchFeaturedBooks(pageNumber: nextPage++);
+    if (currentPosition >= maxScrollLength * 0.7) {
+      if (!isLoading) {
+        isLoading = true;
+        await BlocProvider.of<FeaturedBooksCubit>(context)
+            .fetchFeaturedBooks(pageNumber: nextPage++);
+        isLoading = false;
+      }
     }
   }
 
@@ -54,9 +58,7 @@ class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
-            child: FeaturedListViewItem(
-              image: widget.books[index].image ?? '',
-            ),
+            child: FeaturedListViewItem(image: widget.books[index].image ?? ''),
           );
         },
       ),
