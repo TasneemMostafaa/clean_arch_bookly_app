@@ -1,3 +1,4 @@
+import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/book_rating.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_list_view_item.dart';
 import 'package:bookly/core/utils/app_router.dart';
@@ -7,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class NewestListViewItem extends StatelessWidget {
-  const new({super.key, required this.image});
-  final String image;
+  const new({super.key, required this.book});
+  final BookEntity book;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class NewestListViewItem extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 2.5 / 4,
-              child: FeaturedListViewItem(image:image ),
+              child: FeaturedListViewItem(image:book.image??''),
             ),
             SizedBox(width: 30),
             Expanded(
@@ -32,26 +33,26 @@ class NewestListViewItem extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.5,
                     child: Text(
-                      'Harry Potter and the Goblet of Fire',
+                      book.title,
                       style: Styles.titleStyle16,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(height: 3),
-                  Text('J. K. Rowling', style: Styles.titleStyle14),
+                  Text(book.authorName??'', style: Styles.titleStyle14),
 
                   const SizedBox(height: 3),
                   Row(
                     children: [
                       Text(
-                        '19.99€',
+                        "Free",
                         style: Styles.titleStyle18.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Spacer(),
-                      BookRating(),
+                      BookRating(rating: book.rating?? 5,),
                     ],
                   ),
                 ],

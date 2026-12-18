@@ -1,9 +1,11 @@
+import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class BookRating extends StatelessWidget {
-  const new({super.key, this.mainAxisAlignment = MainAxisAlignment.start});
+  const new({super.key, this.mainAxisAlignment = MainAxisAlignment.start, required this.rating});
+  final num rating;
 
   final MainAxisAlignment mainAxisAlignment;
   @override
@@ -18,14 +20,14 @@ class BookRating extends StatelessWidget {
         ),
         const SizedBox(width: 6.3),
         Text(
-          '4.8',
+          '$rating',
           style: Styles.titleStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(width: 5),
         Opacity(
           opacity: .5,
           child: Text(
-            '(2450)',
+            '(255)',
             style: Styles.titleStyle14.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
