@@ -1,12 +1,14 @@
 import 'package:bookly/Features/Home/presentation/views/widgets/book_rating.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/featured_list_view_item.dart';
 import 'package:bookly/core/utils/app_router.dart';
 import 'package:bookly/core/utils/assets.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class BestSellerListViewItem extends StatelessWidget {
-  const new({super.key});
+class NewestListViewItem extends StatelessWidget {
+  const new({super.key, required this.image});
+  final String image;
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +22,7 @@ class BestSellerListViewItem extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 2.5 / 4,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  image: const DecorationImage(
-                    image: AssetImage(AssetsData.test),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              ),
+              child: FeaturedListViewItem(image:image ),
             ),
             SizedBox(width: 30),
             Expanded(

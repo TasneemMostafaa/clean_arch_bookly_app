@@ -1,5 +1,6 @@
-import 'package:bookly/Features/Home/presentation/views/widgets/best_seller_list_view.dart';
-import 'package:bookly/Features/Home/presentation/views/widgets/best_seller_list_view_item.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/newest_list_view.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/newest_list_view_bloc_consumer.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/newest_list_view_item.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/custom_app_bar.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view_bloc_consumer.dart';
@@ -24,7 +25,7 @@ class HomeViewBody extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 30),
 
-                child: Text('Best Seller', style: Styles.titleStyle18),
+                child: Text('Newest books', style: Styles.titleStyle18),
               ),
               SizedBox(height: 20),
             ],
@@ -33,7 +34,7 @@ class HomeViewBody extends StatelessWidget {
         const SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 30),
-            child: BestSellerListView(),
+            child: NewestListViewBlocConsumer(),
           ),
         ),
       ],
