@@ -8,7 +8,7 @@ import 'package:hive_ce/hive.dart';
 
 abstract class HomeRemoteDataSource {
   Future<List<BookEntity>> fetchFeaturedBooks({int pageNumber = 0});
-  Future<List<BookEntity>> fetchNewestBooks();
+  Future<List<BookEntity>> fetchNewestBooks({int pageNumber = 0});
 }
 class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
   final ApiService apiService;
@@ -27,8 +27,8 @@ class HomeRemoteDataSourceImp extends HomeRemoteDataSource{
 
 
   @override
-  Future<List<BookEntity>> fetchNewestBooks()async{
-    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&q=software&Sorting=newest');
+  Future<List<BookEntity>> fetchNewestBooks({int pageNumber = 0})async{
+    var data = await apiService.get(endPoint: 'volumes?key=${ApiKeys.googleBooksApiKey}&startIndex=${pageNumber* 10}&q=software&Sorting=newest');
     List<BookEntity> books = getBooksList(data);
     saveBooks(books, kNewestBox);
     return books;

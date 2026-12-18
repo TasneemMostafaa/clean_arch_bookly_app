@@ -22,7 +22,7 @@ class HomeLocalDataSourceImp extends HomeLocalDataSource{
   }
 
   @override
-  List<BookEntity> fetchNewestBooks() {
+  List<BookEntity> fetchNewestBooks({int pageNumber = 0}) {
    var box = Hive.box<BookEntity>(kNewestBox);
    return box.values.toList();
   }

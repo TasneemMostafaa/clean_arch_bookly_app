@@ -10,9 +10,9 @@ class NewestBooksCubit extends Cubit<NewestBooksState> {
 
   final FetchNewestBooksUseCase NewestBooksUseCase;
 
-  Future<void> fetchNewestBooks () async {
+  Future<void> fetchNewestBooks ({int pageNumber=0 }) async {
     emit(NewestBooksLoading());
-    var result = await NewestBooksUseCase.call();
+    var result = await NewestBooksUseCase.call(pageNumber);
     result.fold((failure){
       emit(NewestBooksFailure(failure.message));
     },
