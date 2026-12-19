@@ -20,6 +20,7 @@ void main() async{
   Hive.registerAdapter(BookEntityAdapter());
   await Hive.openBox<BookEntity>(kFeaturedBox);
   await Hive.openBox<BookEntity>(kNewestBox);
+  await Hive.openBox<BookEntity>(kSimilarBox);
   //To clear hive's box from the cached data
   //await Hive.box<BookEntity>(kFeaturedBox).clear();
   //await Hive.box<BookEntity>(kNewestBox).clear();

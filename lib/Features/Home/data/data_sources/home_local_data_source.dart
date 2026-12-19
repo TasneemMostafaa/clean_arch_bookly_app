@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 abstract class HomeLocalDataSource {
   List<BookEntity> fetchFeaturedBooks({required int pageNumber});
   List<BookEntity> fetchNewestBooks({required int pageNumber});
+  List<BookEntity> fetchSimilarBooks({required int pageNumber});
 }
 
 class HomeLocalDataSourceImp extends HomeLocalDataSource{
@@ -31,5 +32,17 @@ class HomeLocalDataSourceImp extends HomeLocalDataSource{
       return [];
     }
    return box.values.toList().sublist(startIndex, endIndex);
+  }
+
+  @override
+  List<BookEntity> fetchSimilarBooks({required int pageNumber}) {
+    int startIndex = pageNumber * 10;
+    int endIndex = (pageNumber+1) * 10;
+    var box = Hive.box<BookEntity>(kSimilarBox);
+    int length = box.values.length;
+    if(startIndex>= length || endIndex > length){
+      return [];
+    }
+    return box.values.toList().sublist(startIndex , endIndex);
   }
 }
