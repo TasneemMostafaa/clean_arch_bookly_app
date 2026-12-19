@@ -6,18 +6,28 @@ import 'package:meta/meta.dart';
 part 'newest_books_state.dart';
 
 class NewestBooksCubit extends Cubit<NewestBooksState> {
-  NewestBooksCubit(this.NewestBooksUseCase) : super(NewestBooksInitial());
+  NewestBooksCubit(this.newestBooksUseCase) : super(NewestBooksInitial());
 
-  final FetchNewestBooksUseCase NewestBooksUseCase;
+  final FetchNewestBooksUseCase newestBooksUseCase;
 
-  Future<void> fetchNewestBooks ({int pageNumber=0 }) async {
-    emit(NewestBooksLoading());
-    var result = await NewestBooksUseCase.call(pageNumber);
-    result.fold((failure){
-      emit(NewestBooksFailure(failure.message));
-    },
-    (books){emit(NewestBooksSuccess(books));
-    });
-    
+  Future<void> fetchNewestBooks({int pageNumber = 0}) async {
+    if (pageNumber == 0) {
+      emit(NewestBooksLoading());
+    } else {
+      emit(NewestBooksPaginationLoading());
+    }
+    var result = await newestBooksUseCase.call(pageNumber);
+    result.fold(
+      (failure) {
+        if (pageNumber == 0) {
+          emit(NewestBooksFailure(failure.message));
+        } else {
+          emit(NewestBooksPaginationFailure(failure.message));
+        }
+      },
+      (books) {
+        emit(NewestBooksSuccess(books));
+      },
+    );
   }
 }

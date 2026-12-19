@@ -40,7 +40,8 @@ class NewestListViewItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 3),
-                  Text(book.authorName??'', style: Styles.titleStyle14),
+                  Text(book.authorName??'', style: Styles.titleStyle14, maxLines: 1,
+                      overflow: TextOverflow.ellipsis,),
 
                   const SizedBox(height: 3),
                   Row(
