@@ -1,8 +1,10 @@
 import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/manager/featured_books_cubit/featured_books_cubit.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_list_view_item.dart';
+import 'package:bookly/core/utils/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class FeaturedBooksListView extends StatefulWidget {
   const FeaturedBooksListView({super.key, required this.books});
@@ -59,7 +61,11 @@ class _FeaturedBooksListViewState extends State<FeaturedBooksListView> {
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
-            child: FeaturedListViewItem(image: widget.books[index].image ?? ''),
+            child: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).push(AppRouter.kBookDetailsView, extra: widget.books[index]);
+              },
+              child: FeaturedListViewItem(image: widget.books[index].image ?? '')),
           );
         },
       ),
