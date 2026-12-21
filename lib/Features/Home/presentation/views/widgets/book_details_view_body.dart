@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 class BookDetailsViewBody extends StatelessWidget {
   const new({super.key, required this.book});
   final BookEntity book;
+
   
 
   @override
@@ -22,7 +23,7 @@ class BookDetailsViewBody extends StatelessWidget {
                 const CustomBookDetailsAppBar(),
                 BookDetailsSection(book: book),
                 const SizedBox(height: 50),
-                const SimilarBooksSection(),
+                 SimilarBooksSection(),
                 const SizedBox(height: 50),
               ],
             ),

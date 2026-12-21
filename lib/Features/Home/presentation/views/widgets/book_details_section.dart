@@ -18,7 +18,7 @@ class BookDetailsSection extends StatelessWidget {
           child: FeaturedListViewItem(image: book.image??'',),
         ),
         const SizedBox(height: 25),
-        Text(book.title, style: Styles.titleStyle20),
+        Text(book.title, style: Styles.titleStyle20, textAlign: TextAlign.center),
         const SizedBox(height: 4),
         Opacity(
           opacity: .7,

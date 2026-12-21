@@ -1,4 +1,6 @@
+import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/similar_books_list_view.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/similar_books_list_view_bloc_consumer.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +17,7 @@ class SimilarBooksSection extends StatelessWidget {
           style: Styles.titleStyle14.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 16),
-        const SimilarBooksListView(),
+        SimilarBooksListViewBlocConsumer(),
       ],
     );
   }

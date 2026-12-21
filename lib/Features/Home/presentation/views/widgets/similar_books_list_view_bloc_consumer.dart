@@ -16,7 +16,7 @@ class SimilarBooksListViewBlocConsumer extends StatelessWidget {
       },
       builder: (context, state) {
         if(state is SimilarBooksSuccess){
-          return SimilarBooksListView();
+          return SimilarBooksListView(books: state.books,);
         }
         else if( state is SimilarBooksFailure){
           return CustomErrorWidget(errorMessage: state.errorMessage);
