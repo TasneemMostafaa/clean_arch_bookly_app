@@ -5,7 +5,8 @@ import 'package:bookly/Features/Home/presentation/views/widgets/similar_books_se
 import 'package:flutter/material.dart';
 
 class BookDetailsViewBody extends StatelessWidget {
-  const new({super.key});
+  const new({super.key, required this.book});
+  final BookEntity book;
   
 
   @override
@@ -19,7 +20,7 @@ class BookDetailsViewBody extends StatelessWidget {
             child: Column(
               children: [
                 const CustomBookDetailsAppBar(),
-                const BookDetailsSection(),
+                BookDetailsSection(book: book),
                 const SizedBox(height: 50),
                 const SimilarBooksSection(),
                 const SizedBox(height: 50),

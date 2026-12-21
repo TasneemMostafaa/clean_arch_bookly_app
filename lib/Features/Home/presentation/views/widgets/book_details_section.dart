@@ -6,7 +6,8 @@ import 'package:bookly/core/utils/styles.dart';
 import 'package:flutter/material.dart';
 
 class BookDetailsSection extends StatelessWidget {
-  const new({super.key,});
+  const new({super.key, required this.book});
+  final BookEntity book;
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
@@ -14,15 +15,15 @@ class BookDetailsSection extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: width * .22),
-          child: const FeaturedListViewItem(image: '',),
+          child: FeaturedListViewItem(image: book.image??'',),
         ),
         const SizedBox(height: 25),
-        const Text('The Jungle Book', style: Styles.titleStyle20),
+        Text(book.title, style: Styles.titleStyle20),
         const SizedBox(height: 4),
         Opacity(
           opacity: .7,
           child: Text(
-            'Radyard Kipling',
+            book.authorName??'',
             style: Styles.titleStyle16.copyWith(
               fontStyle: FontStyle.italic,
               fontWeight: FontWeight.w500,
@@ -30,7 +31,7 @@ class BookDetailsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        BookRating(mainAxisAlignment: MainAxisAlignment.center, rating:0 ,),
+        BookRating(mainAxisAlignment: MainAxisAlignment.center, rating:book.rating??5 ,),
         const SizedBox(height: 30),
         const BooksAction(),
       ],
