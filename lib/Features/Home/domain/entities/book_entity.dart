@@ -16,6 +16,8 @@ class BookEntity {
   final num? price;
   @HiveField(5)
   final num? rating;
+  @HiveField(6)
+  final String? previewLink;
 
-  BookEntity({required this.bookID,required this.image,required this.title,required this.authorName,required this.price,required this.rating});
+  BookEntity({this.previewLink, required this.bookID,required this.image,required this.title,required this.authorName,required this.price,required this.rating});
 }

@@ -25,7 +25,7 @@ class BookModel extends BookEntity {
     this.accessInfo,
     this.searchInfo,
   }) : super(bookID: id!, image: volumeInfo?.imageLinks?.thumbnail??'', title: volumeInfo?.title??'',
-   authorName:  volumeInfo?.authors?.first??'Unknown', price: 0.0, rating: volumeInfo?.averageRating);
+   authorName:  volumeInfo?.authors?.first??'Unknown', price: 0.0, rating: volumeInfo?.averageRating, previewLink: volumeInfo?.previewLink);
 
   factory BookModel.fromJson(Map<String, dynamic> json) => BookModel(
     kind: json['kind'] as String?,

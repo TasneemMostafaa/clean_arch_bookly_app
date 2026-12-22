@@ -13,7 +13,7 @@ class BookEntityAdapter extends TypeAdapter<BookEntity> {
   @override
   BookEntity read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    dynamic field0, field1, field2, field3, field4, field5;
+    dynamic field0, field1, field2, field3, field4, field5, field6;
     for (var i = 0; i < numOfFields; i++) {
       switch (reader.readByte()) {
         case 0:
@@ -28,11 +28,14 @@ class BookEntityAdapter extends TypeAdapter<BookEntity> {
           field4 = reader.read();
         case 5:
           field5 = reader.read();
+        case 6:
+          field6 = reader.read();
         default:
           reader.read();
       }
     }
     return BookEntity(
+      previewLink: field6 as String?,
       bookID: field0 as String,
       image: field1 as String?,
       title: field2 as String,
@@ -45,7 +48,7 @@ class BookEntityAdapter extends TypeAdapter<BookEntity> {
   @override
   void write(BinaryWriter writer, BookEntity obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.bookID)
       ..writeByte(1)
@@ -57,7 +60,9 @@ class BookEntityAdapter extends TypeAdapter<BookEntity> {
       ..writeByte(4)
       ..write(obj.price)
       ..writeByte(5)
-      ..write(obj.rating);
+      ..write(obj.rating)
+      ..writeByte(6)
+      ..write(obj.previewLink);
   }
 
   @override
