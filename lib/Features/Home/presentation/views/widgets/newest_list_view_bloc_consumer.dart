@@ -1,7 +1,9 @@
 import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
 import 'package:bookly/Features/Home/presentation/manager/newest_books_cubit/newest_books_cubit.dart';
+import 'package:bookly/Features/Home/presentation/views/widgets/newest_books_list_view_loading_indicator.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/newest_list_view.dart';
 import 'package:bookly/core/errors/failure.dart';
+import 'package:bookly/core/utils/functions/custom_snack_bar.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:bookly/core/widgets/custom_error_widget.dart';
 import 'package:flutter/material.dart';
@@ -25,12 +27,7 @@ class _NewestListViewBlocConsumerState extends State<NewestListViewBlocConsumer>
           books.addAll(state.books);
         }
         if (state is NewestBooksPaginationFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage, style: Styles.titleStyle16),
-              duration: const Duration(seconds: 3),
-            ),
-          );
+          customSnackBar(context, state.errorMessage);
         }
       },
       builder:(context, state){
@@ -42,7 +39,7 @@ class _NewestListViewBlocConsumerState extends State<NewestListViewBlocConsumer>
         }
         else{
           return const Center(
-            child: CircularProgressIndicator(),
+            child: NewestBooksListViewLoadingIndicator(),
           );
         }
       }
