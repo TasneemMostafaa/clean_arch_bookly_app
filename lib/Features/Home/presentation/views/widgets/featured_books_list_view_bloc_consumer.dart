@@ -4,6 +4,7 @@ import 'package:bookly/Features/Home/presentation/manager/newest_books_cubit/new
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view.dart';
 import 'package:bookly/Features/Home/presentation/views/widgets/featured_books_list_view_loading_indicator.dart';
 import 'package:bookly/core/errors/failure.dart';
+import 'package:bookly/core/utils/functions/custom_snack_bar.dart';
 import 'package:bookly/core/utils/styles.dart';
 import 'package:bookly/core/widgets/custom_error_widget.dart';
 import 'package:bookly/core/widgets/custom_loading_indicator.dart';
@@ -29,12 +30,7 @@ class _FeaturedBooksListViewBlocConsumerState
           books.addAll(state.books);
         }
         if (state is FeaturedBooksPaginationFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage, style: Styles.titleStyle16),
-              duration: const Duration(seconds: 3),
-            ),
-          );
+         customSnackBar(context, state.errorMessage);
         }
       },
       builder: (context, state) {

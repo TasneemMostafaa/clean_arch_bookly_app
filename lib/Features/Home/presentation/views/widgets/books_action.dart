@@ -1,4 +1,5 @@
 import 'package:bookly/Features/Home/domain/entities/book_entity.dart';
+import 'package:bookly/core/utils/functions/launch_custom_error.dart';
 import 'package:bookly/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -27,13 +28,10 @@ class BooksAction extends StatelessWidget {
           ),
           Expanded(
             child: CustomButton(
-              onPressed:()async{
-                Uri uri =Uri.parse(book.previewLink!);
-                if(await canLaunchUrl(uri)){
-                  await launchUrl(uri);
-                }
+              onPressed:(){
+                launchCustomUrl(context, book.previewLink);
               },
-              text: "Free Preview",
+              text: getText(book),
               textColor: Colors.white,
               backgroundColor: Color(0xffEF8262),
               fontSize: 14,
@@ -46,5 +44,14 @@ class BooksAction extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String getText(BookEntity book){
+    if(book.previewLink == null){
+      return "Not Available";
+    }
+    else{
+      return "Preview";
+    }
   }
 }
